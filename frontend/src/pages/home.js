@@ -28,7 +28,7 @@ export function renderHomePage(container) {
         </h1>
 
         <p class="text-body-lg hero-subtitle">
-          Optimize your resume, analyze skill gaps, generate cover letters, and ace mock interviews — all with the power of AI.
+          Optimize your resume, analyze skill gaps, generate cover letters, ace mock interviews, and supercharge your LinkedIn profile — all with the power of AI.
         </p>
 
         <div class="hero-actions">
@@ -44,11 +44,11 @@ export function renderHomePage(container) {
 
         <div class="hero-stats-mini">
           <div class="stat-mini">
-            <div class="stat-mini-value" data-count="150" data-suffix="+">0+</div>
+            <div class="stat-mini-value" data-count="40" data-suffix="+">0+</div>
             <div class="stat-mini-label">Skills Tracked</div>
           </div>
           <div class="stat-mini">
-            <div class="stat-mini-value" data-count="6" data-suffix="">0</div>
+            <div class="stat-mini-value" data-count="7" data-suffix="">0</div>
             <div class="stat-mini-label">AI Tools</div>
           </div>
           <div class="stat-mini">
@@ -65,7 +65,7 @@ export function renderHomePage(container) {
         <div class="features-header reveal">
           <p class="text-label section-label">Powerful Tools</p>
           <h2 class="text-headline">Everything You Need to <span class="gradient-text">Land the Job</span></h2>
-          <p class="text-body-lg">Six AI-powered tools working together to supercharge your career preparation.</p>
+          <p class="text-body-lg">Seven AI-powered tools working together to supercharge your career preparation.</p>
         </div>
 
         <div class="features-grid">
@@ -97,7 +97,12 @@ export function renderHomePage(container) {
           <div class="feature-card glass reveal reveal-delay-6">
             <div class="feature-icon feature-icon-interview">🎤</div>
             <h3 class="feature-title">Mock Interview</h3>
-            <p class="feature-desc">Practice with an adaptive AI interviewer that asks context-aware questions and grades your answers in real-time.</p>
+            <p class="feature-desc">Practice with an adaptive AI interviewer across Technical or HR modes with Easy, Medium, and Hard difficulty — graded in real-time.</p>
+          </div>
+          <div class="feature-card glass reveal reveal-delay-1">
+            <div class="feature-icon feature-icon-linkedin">🔗</div>
+            <h3 class="feature-title">LinkedIn Optimizer</h3>
+            <p class="feature-desc">Rewrite your LinkedIn Headline, About section, and Experience bullets to match the target job and stand out to recruiters.</p>
           </div>
         </div>
       </div>
@@ -147,20 +152,20 @@ export function renderHomePage(container) {
       <div class="container">
         <div class="stats-container">
           <div class="stat-card glass reveal reveal-delay-1">
-            <div class="stat-value stat-value-1" data-count="150" data-suffix="+">0+</div>
-            <div class="stat-label">Skills Tracked</div>
+            <div class="stat-value stat-value-1" data-count="7" data-suffix="">0</div>
+            <div class="stat-label">AI-Powered Tools</div>
           </div>
           <div class="stat-card glass reveal reveal-delay-2">
-            <div class="stat-value stat-value-2" data-count="3" data-suffix="">0</div>
-            <div class="stat-label">Interview Modes</div>
+            <div class="stat-value stat-value-2" data-count="2" data-suffix="">0</div>
+            <div class="stat-label">Interview Types</div>
           </div>
           <div class="stat-card glass reveal reveal-delay-3">
-            <div class="stat-value stat-value-3" data-count="5" data-suffix="">0</div>
-            <div class="stat-label">Export Formats</div>
+            <div class="stat-value stat-value-3" data-count="3" data-suffix="">0</div>
+            <div class="stat-label">Cover Letter Tones</div>
           </div>
           <div class="stat-card glass reveal reveal-delay-4">
             <div class="stat-value stat-value-4" data-count="100" data-suffix="%">0%</div>
-            <div class="stat-label">Open Source</div>
+            <div class="stat-label">Free to Use</div>
           </div>
         </div>
       </div>
@@ -177,7 +182,7 @@ export function renderHomePage(container) {
               <span class="btn-icon">🚀</span>
               Get Started Free
             </a>
-            <a class="btn btn-outline btn-lg" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-outline btn-lg" href="https://github.com/Sayan-Pal847/CareerCraft" target="_blank" rel="noopener noreferrer">
               <span class="btn-icon">⭐</span>
               Star on GitHub
             </a>
@@ -198,7 +203,7 @@ export function renderHomePage(container) {
           <div class="footer-links">
             <a href="#features" class="footer-link">Features</a>
             <a href="#how-it-works" class="footer-link">How It Works</a>
-            <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/Sayan-Pal847/CareerCraft" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </div>
