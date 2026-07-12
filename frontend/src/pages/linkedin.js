@@ -200,11 +200,6 @@ function bindLinkedInEvents(container) {
     const experience = expInput.value.trim();
     const jobId = state.get('jobId');
 
-    if (!headline && !about && !experience) {
-      showMsg(msg, 'Please provide at least one section (Headline, About, or Experience) to optimize.', 'error');
-      return;
-    }
-
     optimizeBtn.disabled = true;
     optimizeBtn.innerHTML = '<span class="spinner"></span> Customizing Profile...';
     msg.style.display = 'none';
@@ -215,7 +210,7 @@ function bindLinkedInEvents(container) {
       optimizedData = data;
 
       // 1. Render Headlines
-      const headlineSugg = data.headline_suggestions || [];
+      const headlineSugg = (data.headline_suggestions || []).filter(h => h && h.toLowerCase() !== '(not provided)');
       if (headlineSugg.length > 0) {
         headlineSection.style.display = 'block';
         headlinesList.innerHTML = headlineSugg.map((h, i) => `
@@ -237,8 +232,9 @@ function bindLinkedInEvents(container) {
       }
 
       // 2. Render About
-      const aboutOpt = data.about_optimized || '';
-      if (aboutOpt) {
+      const aboutOpt = (data.about_optimized || '').trim();
+      const aboutIsValid = aboutOpt && aboutOpt.toLowerCase() !== '(not provided)';
+      if (aboutIsValid) {
         aboutSection.style.display = 'block';
         aboutContent.innerHTML = formatText(aboutOpt);
         
@@ -254,8 +250,9 @@ function bindLinkedInEvents(container) {
       }
 
       // 3. Render Experience
-      const expOpt = data.experience_optimized || '';
-      if (expOpt) {
+      const expOpt = (data.experience_optimized || '').trim();
+      const expIsValid = expOpt && expOpt.toLowerCase() !== '(not provided)';
+      if (expIsValid) {
         expSection.style.display = 'block';
         expContent.textContent = expOpt;
 

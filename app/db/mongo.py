@@ -11,7 +11,7 @@ async def get_database():
     return db.client["careercraft_db"]
 
 async def connect_to_mongo():
-    print("🔄 Connecting to MongoDB (Insecure Mode)...")
+    print("Connecting to MongoDB (Insecure Mode)...")
     try:
         # STRATEGY: FORCE INSECURE CONNECTION
         # This flags tell the driver: "I don't care if the certificate looks wrong, just connect."
@@ -25,12 +25,12 @@ async def connect_to_mongo():
         
         # Test connection
         await db.client.admin.command('ping')
-        print("✅ Connected to MongoDB Atlas")
+        print("Connected to MongoDB Atlas")
         
     except Exception as e:
-        print(f"❌ Connection Failed: {e}")
+        print(f"Connection Failed: {e}")
 
 async def close_mongo_connection():
     if db.client:
         db.client.close()
-        print("🛑 MongoDB connection closed")
+        print("MongoDB connection closed")

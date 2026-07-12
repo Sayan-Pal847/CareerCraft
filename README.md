@@ -13,8 +13,7 @@ graph TD
     ModernFrontend -->|API Requests & Auth| Backend[FastAPI App]
     StreamlitFrontend -->|API Requests & Auth| Backend
     Backend -->|NLP Pipelines| NLP[spaCy / SentenceTransformers]
-    Backend -->|AI Completion / Chat| Groq[Groq API / Llama 3]
-    Backend -->|Web Search| DDG[DuckDuckGo Search]
+    Backend -->|AI Completion & Curation| Groq[Groq API / Llama 3]
     Backend -->|Persist Data| DB[(MongoDB Atlas)]
     StreamlitFrontend -->|PDF Export| PDF[fpdf2 PDF Generator]
 ```
@@ -54,7 +53,7 @@ CareerCraft/
 │   │   ├── matcher.py          # Resume and JD parsing skill matcher algorithms
 │   │   ├── nlp.py              # Advanced NLP pipeline (spaCy, fuzzy match, sentence similarity)
 │   │   ├── parser.py           # PDF/DOCX file extractors (pypdf, python-docx)
-│   │   ├── recommender.py      # DuckDuckGo query builder, cache manager & recommender
+│   │   ├── recommender.py      # LLM-powered resource curator, cache manager & recommender
 │   │   └── skill_taxonomy.json # Local list of target skills
 │   └── utils/                  # Shared Utility Modules
 │       ├── __init__.py
@@ -121,7 +120,7 @@ CareerCraft/
   - Segment text into standard sections (experience, education, projects, skills).
   - Extract skills from text combining spaCy `PhraseMatcher`, regex word boundary search, token-level fuzzy search (`rapidfuzz`), and semantic similarity (`SentenceTransformer`).
 - **[app/services/matcher.py](file:///d:/CareerCraft/app/services/matcher.py)**: Extracts JD skills via LLM, applies expanded synonym normalization, and computes matching details using word-boundary fuzzy matching (match score, arrays of matched/missing skills).
-- **[app/services/recommender.py](file:///d:/CareerCraft/app/services/recommender.py)**: Orchestrates resources query search using `duckduckgo-search` to fetch official document links, YouTube videos, and tutorials for missing skills. Results are cached in the MongoDB `materials` collection for 7 days to optimize latency.
+- **[app/services/recommender.py](file:///d:/CareerCraft/app/services/recommender.py)**: Curates learning resources for missing skills using the Groq LLM (Llama 3) with a deterministic search-link fallback. Results are cached in the MongoDB `materials` collection for 7 days to optimize latency.
 - **[app/routes/gap_analysis.py](file:///d:/CareerCraft/app/routes/gap_analysis.py)**: Matches a stored resume with a stored job description.
 - **[app/routes/materials.py](file:///d:/CareerCraft/app/routes/materials.py)**: Generates and returns personalized learning study plans.
 
